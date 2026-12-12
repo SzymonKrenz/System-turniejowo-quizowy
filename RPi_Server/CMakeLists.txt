@@ -20,7 +20,9 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(json googletest)
 
-add_library(quiz_core src/Team.cpp)
+add_library(quiz_core 
+src/Team.cpp
+src/QuizEngine.cpp)
 target_include_directories(quiz_core PUBLIC include)
 target_link_libraries(quiz_core PUBLIC nlohmann_json::nlohmann_json)
 target_compile_options(quiz_core PRIVATE -Wall -Wextra)
@@ -33,3 +35,11 @@ add_executable(quiz_tests tests/test_team.cpp)
 target_link_libraries(quiz_tests PRIVATE quiz_core GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(quiz_tests)
+
+
+
+add_executable(quiz_engine tests/test_QuizEngine.cpp)
+target_link_libraries(quiz_engine PRIVATE quiz_core GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(quiz_engine)
+

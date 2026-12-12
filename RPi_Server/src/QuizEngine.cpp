@@ -9,27 +9,45 @@ GameState  QuizEngine::getState() const{
 
 
 nlohmann::json QuizEngine::toJson() const{
-
-
-
-
+    nlohmann::json j;
+    switch(state){
+        case GameState::IDLE:
+            j["state"]="IDLE";
+            break;
+        case GameState::ACTIVE:
+            j["state"]="ACTIVE";
+            break;
+        case GameState::LOCKED:
+            j["state"]="LOCKED";
+            break;
+    }
+    if(activeTeam.has_value()){
+        j["activeTeam"]= activeTeam.value();
+    }
+    else{
+        j["activeTeam"]=nullptr;
+    }
+    j["teams"]=nlohmann::json::array();
+    for(const auto& [teamName, team]: teams){
+        j["teams"].push_back(team.toJson());
+    }
+    return j;
 }
+
 bool QuizEngine::hasTeam(const std::string& teamName) const{
-
-
-
-
+    return teams.contains(teamName);
 }
 
 const Team& QuizEngine::getTeam(const std::string& teamName) const{
-
-
-
+    if(!teams.contains(teamName)){
+        throw TeamNotFoundException("Druzyna o podanej nazwie nie istnieje.");
+    }
+    return teams.at(teamName);
 }
 
 
 const std::optional<std::string>& QuizEngine::getActiveTeam() const{
-
+    return activeTeam;
 }
 
 void QuizEngine::addTeam(const std::string& teamName){
@@ -44,8 +62,8 @@ void QuizEngine::removeTeam(const std::string& teamName){
         throw TeamNotFoundException("Druzyna o podanej nazwie nie istnieje. ");
     }
     if (activeTeam == teamName) {// jesli aktywna druzyna zostanie usunieta, to wracamy do stanu IDLE i zadna druzyna nie jest aktywna
-    activeTeam = std::nullopt;
-    state = GameState::IDLE;
+        activeTeam = std::nullopt;
+        state = GameState::IDLE;
     }
     teams.erase(teamName);
 }
@@ -77,5 +95,13 @@ void QuizEngine::resetRound(){
 
 
 bool QuizEngine::handleBuzz(const std::string& teamName){
-
+    if(!teams.contains(teamName)){
+        throw TeamNotFoundException("Druzyna o podanej nazwie nie istnieje. ");
+    }
+    if(state!=GameState::ACTIVE){//przycisk klikniety za wczesnie, albo za pozno
+        return false;
+    }
+    activeTeam= teamName;
+    state=GameState::LOCKED;
+    return true;
 }

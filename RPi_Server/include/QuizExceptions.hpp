@@ -24,7 +24,3 @@ public: using QuizException::QuizException;
 class DuplicateTeamException : public QuizException{
     public: using QuizException::QuizException;
 };
-
-class TeamNotFoundException : public QuizException {
-    public: using QuizException::QuizException;
-};
