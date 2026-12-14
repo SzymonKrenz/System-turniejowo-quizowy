@@ -1,6 +1,6 @@
 #include <Arduino.h>
 #include <WiFi.h>
-#include "secrets.h"
+#include "secrets.hpp"
 #include <WebSocketsClient.h>
 
 
