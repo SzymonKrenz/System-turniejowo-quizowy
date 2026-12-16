@@ -24,3 +24,13 @@ public: using QuizException::QuizException;
 class DuplicateTeamException : public QuizException{
     public: using QuizException::QuizException;
 };
+
+class QuestionNotFoundException : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
+class InvalidQuestionDataException : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};

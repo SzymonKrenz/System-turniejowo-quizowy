@@ -22,7 +22,9 @@ FetchContent_MakeAvailable(json googletest)
 
 add_library(quiz_core 
 src/Team.cpp
-src/QuizEngine.cpp)
+src/QuizEngine.cpp
+src/QuestionBank.cpp
+)
 target_include_directories(quiz_core PUBLIC include)
 target_link_libraries(quiz_core PUBLIC nlohmann_json::nlohmann_json)
 target_compile_options(quiz_core PRIVATE -Wall -Wextra)
@@ -43,3 +45,6 @@ target_link_libraries(quiz_engine PRIVATE quiz_core GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(quiz_engine)
 
+add_executable(quiz_question_bank_tests tests/test_QuestionBank.cpp)
+target_link_libraries(quiz_question_bank_tests PRIVATE quiz_core GTest::gtest_main)
+gtest_discover_tests(quiz_question_bank_tests)

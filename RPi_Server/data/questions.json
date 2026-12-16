@@ -1,0 +1,283 @@
+[
+  {
+    "id": 1,
+    "category": "Biologia",
+    "points": 100,
+    "text": "Organella komórkowe nazywane „elektrowniami komórki”, produkujące większość ATP.",
+    "answer": "MITOCHONDRIA"
+  },
+  {
+    "id": 2,
+    "category": "Biologia",
+    "points": 200,
+    "text": "Proces podziału komórkowego prowadzący do powstania czterech komórek haploidalnych o zróżnicowanym materiale genetycznym.",
+    "answer": "MEJOZA"
+  },
+  {
+    "id": 3,
+    "category": "Biologia",
+    "points": 300,
+    "text": "Cząsteczka RNA przenosząca informację genetyczną z DNA w jądrze komórkowym do rybosomów.",
+    "answer": "mRNA"
+  },
+  {
+    "id": 4,
+    "category": "Biologia",
+    "points": 400,
+    "text": "Typ tkanki roślinnej odpowiedzialny za transport wody i soli mineralnych od korzeni do części nadziemnych.",
+    "answer": "KSYLEM (drewno)"
+  },
+  {
+    "id": 5,
+    "category": "Biologia",
+    "points": 500,
+    "text": "Enzym przepisujący informację genetyczną z RNA na DNA, wykorzystywany np. przez wirusa HIV.",
+    "answer": "ODWROTNA TRANSKRYPTAZA"
+  },
+  {
+    "id": 6,
+    "category": "Chemia",
+    "points": 100,
+    "text": "Pierwiastek chemiczny o symbolu Na i liczbie atomowej 11, główny składnik soli kuchennej.",
+    "answer": "SÓD"
+  },
+  {
+    "id": 7,
+    "category": "Chemia",
+    "points": 200,
+    "text": "Co to?",
+    "answer": "D-GLUKOZA",
+    "image": "images/d_glukoza.png"
+  },
+  {
+    "id": 8,
+    "category": "Chemia",
+    "points": 300,
+    "text": "Logarytmiczna skala określająca odczyn roztworu, zwykle przyjmuje wartość od 0 do 14.",
+    "answer": "pH"
+  },
+  {
+    "id": 9,
+    "category": "Chemia",
+    "points": 400,
+    "text": "Nazwa reakcji chemicznej, w której kwas reaguje z zasadą, tworząc sól i wodę.",
+    "answer": "REAKCJA ZOBOJĘTNIENIA"
+  },
+  {
+    "id": 10,
+    "category": "Chemia",
+    "points": 500,
+    "text": "Niezwykle twarda forma alotropowa węgla o regularnej strukturze krystalicznej, powstająca w warunkach wysokiego ciśnienia i temperatury.",
+    "answer": "DIAMENT"
+  },
+  {
+    "id": 11,
+    "category": "Historia",
+    "points": 100,
+    "text": "Rok chrztu Mieszka I, tradycyjnie uznawany za symboliczny początek państwowości polskiej.",
+    "answer": "966"
+  },
+  {
+    "id": 12,
+    "category": "Historia",
+    "points": 200,
+    "text": "Starożytne pismo egipskie wykorzystujące znaki obrazkowe i fonetyczne, odczytane m.in. dzięki Kamieniowi z Rosetty.",
+    "answer": "HIEROGLIFY"
+  },
+  {
+    "id": 13,
+    "category": "Historia",
+    "points": 300,
+    "text": "Układ zawarty w 1569 roku na sejmie w Lublinie, tworzący Rzeczpospolitą Obojga Narodów.",
+    "answer": "UNIA LUBELSKA"
+  },
+  {
+    "id": 14,
+    "category": "Historia",
+    "points": 400,
+    "text": "Słynna operacja aliantów na północnym brzegu Francji w czerwcu 1944 roku.",
+    "answer": "DESANT W NORMANDII"
+  },
+  {
+    "id": 15,
+    "category": "Historia",
+    "points": 500,
+    "text": "Krwawa wojna w Europie tocząca się w XVII wieku między państwami protestanckimi a katolicką dynastią Habsburgów.",
+    "answer": "WOJNA TRZYDZIESTOLETNIA"
+  },
+  {
+    "id": 16,
+    "category": "Geografia",
+    "points": 100,
+    "text": "Najdłuższa rzeka Polski, uchodząca do Morza Bałtyckiego.",
+    "answer": "WISŁA"
+  },
+  {
+    "id": 17,
+    "category": "Geografia",
+    "points": 200,
+    "text": "Cieśnina oddzielająca Europę od Afryki i łącząca Ocean Atlantycki z Morzem Śródziemnym.",
+    "answer": "CIEŚNINA GIBRALTARSKA"
+  },
+  {
+    "id": 18,
+    "category": "Geografia",
+    "points": 300,
+    "text": "Najwyższy szczyt Europy.",
+    "answer": "ELBRUS / MONT BLANC"
+  },
+  {
+    "id": 19,
+    "category": "Geografia",
+    "points": 400,
+    "text": "Najgłębszy rów oceaniczny na Ziemi, położony w zachodniej części Oceanu Spokojnego.",
+    "answer": "RÓW MARIAŃSKI"
+  },
+  {
+    "id": 20,
+    "category": "Geografia",
+    "points": 500,
+    "text": "Rzeka wyznaczająca część granicy między USA a Meksykiem.",
+    "answer": "RIO GRANDE"
+  },
+  {
+    "id": 21,
+    "category": "Literatura i sztuka",
+    "points": 100,
+    "text": "Epopeja narodowa Adama Mickiewicza rozpoczynająca się słowami „Litwo! Ojczyzno moja!...”.",
+    "answer": "PAN TADEUSZ"
+  },
+  {
+    "id": 22,
+    "category": "Literatura i sztuka",
+    "points": 200,
+    "text": "Autor słynnego obrazu „Mona Lisa”.",
+    "answer": "LEONARDO DA VINCI"
+  },
+  {
+    "id": 23,
+    "category": "Literatura i sztuka",
+    "points": 300,
+    "text": "Dramat Williama Shakespeare’a o duńskim księciu, w którym pojawia się słynny monolog „Być albo nie być”.",
+    "answer": "HAMLET"
+  },
+  {
+    "id": 24,
+    "category": "Literatura i sztuka",
+    "points": 400,
+    "text": "Fresk Leonarda da Vinci przedstawiający moment zapowiedzi zdrady Judasza.",
+    "answer": "OSTATNIA WIECZERZA"
+  },
+  {
+    "id": 25,
+    "category": "Literatura i sztuka",
+    "points": 500,
+    "text": "Powieść Fiodora Dostojewskiego, w której główny bohater, Rodion Raskolnikow, testuje teorię „nadludzi” i mierzy się z wyrzutami sumienia.",
+    "answer": "ZBRODNIA I KARA"
+  },
+  {
+    "id": 26,
+    "category": "Harcerstwo / Bractwo",
+    "points": 100,
+    "text": "Ten człowiek założył harcerstwo w Polsce.",
+    "answer": "ANDRZEJ MAŁKOWSKI"
+  },
+  {
+    "id": 27,
+    "category": "Harcerstwo / Bractwo",
+    "points": 200,
+    "text": "„Harcerz jest pożyteczny i niesie pomoc bliźnim” — który to punkt Prawa Harcerskiego?",
+    "answer": "3 PUNKT"
+  },
+  {
+    "id": 28,
+    "category": "Harcerstwo / Bractwo",
+    "points": 300,
+    "text": "Drużynowy, z którym Bractwo wygrało TDP.",
+    "answer": "WOJCIECH KOLASZYŃSKI"
+  },
+  {
+    "id": 29,
+    "category": "Harcerstwo / Bractwo",
+    "points": 400,
+    "text": "Hufcowy LHH Harcerzy „Baszta”.",
+    "answer": "Adrian Karaś"
+  },
+  {
+    "id": 30,
+    "category": "Harcerstwo / Bractwo",
+    "points": 500,
+    "text": "W tej miejscowości zakończył się TDP 2019.",
+    "answer": "CZĘSTOCHOWA"
+  },
+  {
+    "id": 31,
+    "category": "Sport",
+    "points": 100,
+    "text": "Bieg długodystansowy, podczas którego zawodnicy mają do pokonania ok. 42 km.",
+    "answer": "MARATON"
+  },
+  {
+    "id": 32,
+    "category": "Sport",
+    "points": 200,
+    "text": "Ten legendarny argentyński piłkarz zdobył w swojej karierze 8 Złotych Piłek.",
+    "answer": "LIONEL MESSI"
+  },
+  {
+    "id": 33,
+    "category": "Sport",
+    "points": 300,
+    "text": "Amerykański pływak, który ma na koncie najwięcej złotych medali olimpijskich ze wszystkich ludzi na świecie.",
+    "answer": "MICHAEL PHELPS"
+  },
+  {
+    "id": 34,
+    "category": "Sport",
+    "points": 400,
+    "text": "Turniej tenisowy rozgrywany na kortach ziemnych w Paryżu, będący jednym z czterech turniejów Wielkiego Szlema.",
+    "answer": "FRENCH OPEN"
+  },
+  {
+    "id": 35,
+    "category": "Sport",
+    "points": 500,
+    "text": "Aktualny mistrz świata w szachach.",
+    "answer": "JAVOHIR SINDAROV"
+  },
+  {
+    "id": 36,
+    "category": "Fizyka",
+    "points": 100,
+    "text": "Gwiazda znajdująca się w centrum naszego Układu Słonecznego, dająca Ziemi światło i ciepło.",
+    "answer": "SŁOŃCE"
+  },
+  {
+    "id": 37,
+    "category": "Fizyka",
+    "points": 200,
+    "text": "Siła przyciągania, dzięki której przedmioty spadają na ziemię, a planety krążą wokół gwiazd.",
+    "answer": "GRAWITACJA"
+  },
+  {
+    "id": 38,
+    "category": "Fizyka",
+    "points": 300,
+    "text": "Wielkość opisująca zmianę prędkości w czasie.",
+    "answer": "PRZYSPIESZENIE"
+  },
+  {
+    "id": 39,
+    "category": "Fizyka",
+    "points": 400,
+    "text": "Przejście substancji ze stanu gazowego w stan ciekły.",
+    "answer": "SKRAPLANIE"
+  },
+  {
+    "id": 40,
+    "category": "Fizyka",
+    "points": 500,
+    "text": "Zasada, która mówi, że ciało pozostaje w spoczynku lub porusza się ruchem jednostajnym prostoliniowym, jeśli nie działa na nie żadna siła albo działające siły się równoważą.",
+    "answer": "1 ZASADA DYNAMIKI NEWTONA"
+  }
+]
