@@ -1,6 +1,26 @@
 #include "QuizEngine.hpp"
 #include "QuizExceptions.hpp"
 
+#include <utility>
+
+QuizEngine::QuizEngine()
+    : scoringStrategy(std::make_unique<StandardScoringStrategy>()) {}
+
+QuizEngine::QuizEngine(std::unique_ptr<IScoringStrategy> strategy) {
+    setScoringStrategy(std::move(strategy));
+}
+
+void QuizEngine::setScoringStrategy(std::unique_ptr<IScoringStrategy> strategy) {
+    if (!strategy) {
+        throw InvalidArgumentException("Strategia punktacji nie moze byc pusta.");
+    }
+    scoringStrategy = std::move(strategy);
+}
+
+const IScoringStrategy& QuizEngine::getScoringStrategy() const {
+    return *scoringStrategy;
+}
+
 
 GameState  QuizEngine::getState() const{
     return state;
@@ -81,6 +101,15 @@ void QuizEngine::addPoints(const std::string& teamName, int points){
         throw TeamNotFoundException("Druzyna o podanej nazwie nie istnieje. ");
     }
     teams.at(teamName).addPoints(points);
+}
+
+int QuizEngine::evaluateAnswer(const std::string& teamName, int questionPoints, bool correctAnswer){
+    if(!teams.contains(teamName)){
+        throw TeamNotFoundException("Druzyna o podanej nazwie nie istnieje. ");
+    }
+    const int delta = scoringStrategy->calculateScoreDelta(questionPoints, correctAnswer);
+    teams.at(teamName).addPoints(delta);
+    return delta;
 }
 
 void QuizEngine::startRound(){
