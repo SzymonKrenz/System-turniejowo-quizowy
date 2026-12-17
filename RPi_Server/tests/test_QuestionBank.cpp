@@ -64,6 +64,16 @@ TEST(QuestionBankTest, rejectsInvalidJson) {
     });
     EXPECT_THROW(bank.loadFromJson(emptyAnswer), InvalidQuestionDataException);
 
+    nlohmann::json nonPositivePoints = nlohmann::json::array({
+        {{"id", 1}, {"category", "A"}, {"points", 0}, {"text", "T1"}, {"answer", "O1"}}
+    });
+    EXPECT_THROW(bank.loadFromJson(nonPositivePoints), InvalidQuestionDataException);
+
+    nlohmann::json negativePoints = nlohmann::json::array({
+        {{"id", 1}, {"category", "A"}, {"points", -50}, {"text", "T1"}, {"answer", "O1"}}
+    });
+    EXPECT_THROW(bank.loadFromJson(negativePoints), InvalidQuestionDataException);
+
     EXPECT_THROW(bank.loadFromFile("nie_istnieje.json"), InvalidQuestionDataException);
 }
 
@@ -80,10 +90,12 @@ TEST(QuestionBankTest, selectClearAndResetQuestions) {
     bank.clearCurrentQuestion();
     EXPECT_FALSE(bank.getCurrentQuestionId().has_value());
     EXPECT_TRUE(bank.getQuestion(1).used);
+    EXPECT_THROW(bank.selectQuestion(1), QuestionStateException);
 
     bank.resetUsedFlags();
     EXPECT_FALSE(bank.getQuestion(1).used);
     EXPECT_FALSE(bank.getCurrentQuestionId().has_value());
+    EXPECT_NO_THROW(bank.selectQuestion(1));
 
     EXPECT_THROW(bank.selectQuestion(999), QuestionNotFoundException);
     EXPECT_THROW(bank.getQuestion(999), QuestionNotFoundException);

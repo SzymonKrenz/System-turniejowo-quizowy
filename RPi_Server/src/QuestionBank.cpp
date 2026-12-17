@@ -74,6 +74,10 @@ void QuestionBank::loadFromJson(const nlohmann::json& j) {
             throw InvalidQuestionDataException("Category, text, and answer cannot be empty");
         }
 
+        if (q.points <= 0) {
+            throw InvalidQuestionDataException("Question points must be positive");
+        }
+
         if (loaded.contains(q.id)) {
             throw InvalidQuestionDataException("Duplicate question ID: " + std::to_string(q.id));
         }
@@ -105,6 +109,9 @@ void QuestionBank::selectQuestion(int id) {
     auto it = questions.find(id);
     if (it == questions.end()) {
         throw QuestionNotFoundException("Question not found: " + std::to_string(id));
+    }
+    if (it->second.used) {
+        throw QuestionStateException("Question already used: " + std::to_string(id));
     }
 
     currentQuestionId = id;
