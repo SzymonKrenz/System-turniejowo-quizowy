@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S RPi_Server -B RPi_Server/build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build project and unit tests
+        run: cmake --build RPi_Server/build --config Release --parallel
+
+      - name: Run unit tests
+        run: ctest --test-dir RPi_Server/build --output-on-failure

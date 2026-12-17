@@ -1,0 +1,105 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  package-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure and build (Linux x86_64)
+        run: |
+          cmake -S RPi_Server -B RPi_Server/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build RPi_Server/build --config Release --parallel
+
+      - name: Run unit tests
+        run: ctest --test-dir RPi_Server/build --output-on-failure
+
+      - name: Assemble Linux release archive
+        run: |
+          PKG_NAME="system-turniejowo-quizowy-${GITHUB_REF_NAME}-linux-x64"
+          mkdir -p "dist/${PKG_NAME}/data"
+          cp RPi_Server/build/quiz_server "dist/${PKG_NAME}/quiz_server"
+          chmod +x "dist/${PKG_NAME}/quiz_server"
+          cp RPi_Server/data/questions.json "dist/${PKG_NAME}/data/questions.json"
+          cp README.md "dist/${PKG_NAME}/README.md"
+          tar -C dist -czf "${PKG_NAME}.tar.gz" "${PKG_NAME}"
+
+      - name: Upload Linux package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-package
+          path: system-turniejowo-quizowy-${{ github.ref_name }}-linux-x64.tar.gz
+          if-no-files-found: error
+
+  package-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure, build, test, and package (Windows x86_64)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (Test-Path "C:\mingw64\bin\g++.exe") {
+            $env:PATH = "C:\mingw64\bin;$env:PATH"
+            cmake -S RPi_Server -B RPi_Server/build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DQUIZ_STATIC_RUNTIME=ON
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            cmake --build RPi_Server/build --parallel
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            ctest --test-dir RPi_Server/build --output-on-failure
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $exePath = "RPi_Server/build/quiz_server.exe"
+          } else {
+            cmake -S RPi_Server -B RPi_Server/build
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            cmake --build RPi_Server/build --config Release --parallel
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            ctest --test-dir RPi_Server/build -C Release --output-on-failure
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $exePath = "RPi_Server/build/Release/quiz_server.exe"
+          }
+
+          $pkgName = "system-turniejowo-quizowy-$($env:GITHUB_REF_NAME)-windows-x64"
+          New-Item -ItemType Directory -Force -Path "dist/$pkgName/data" | Out-Null
+          Copy-Item $exePath "dist/$pkgName/quiz_server.exe" -Force
+          Copy-Item "RPi_Server/data/questions.json" "dist/$pkgName/data/questions.json" -Force
+          Copy-Item "README.md" "dist/$pkgName/README.md" -Force
+          Compress-Archive -Path "dist/$pkgName" -DestinationPath "$pkgName.zip" -Force
+
+      - name: Upload Windows package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-package
+          path: system-turniejowo-quizowy-${{ github.ref_name }}-windows-x64.zip
+          if-no-files-found: error
+
+  publish-release:
+    needs:
+      - package-linux
+      - package-windows
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built release packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Wydanie ${{ github.ref_name }}"
+          generate_release_notes: true
+          files: |
+            release-assets/system-turniejowo-quizowy-${{ github.ref_name }}-linux-x64.tar.gz
+            release-assets/system-turniejowo-quizowy-${{ github.ref_name }}-windows-x64.zip
