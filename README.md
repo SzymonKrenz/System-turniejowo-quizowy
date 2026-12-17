@@ -222,4 +222,10 @@ classDiagram
 
 | Plik / fragment | Narzędzie | Do czego użyto i jak zweryfikowano |
 | --- | --- | --- |
-| | | |
+| `RPi_Server/include/QuestionBank.hpp`, `RPi_Server/src/QuestionBank.cpp`, `RPi_Server/tests/test_QuestionBank.cpp` | Gemini | Wygenerowany kod klasy banku pytań (wczytywanie i walidacja JSON, widoki publiczny i prowadzącego) oraz testów jednostkowych; przejrzano logikę i zweryfikowano przejściem testów `ctest` na danych poprawnych i brzegowych. |
+| `RPi_Server/include/ScoringStrategy.hpp` (`IScoringStrategy`, `StandardScoringStrategy`, `PenaltyScoringStrategy`) | Gemini | Wyjaśnienie działania interfejsu czysto wirtualnego, polimorfizmu dynamicznego oraz wzorca Strategia w C++; działanie zweryfikowano integracją z `QuizEngine` oraz testami jednostkowymi. |
+| `RPi_Server/tests/test_ScoringStrategy.cpp` | Gemini | Wygenerowany zestaw testów jednostkowych dla strategii punktacji i przypadków brzegowych; zweryfikowano uruchomieniem `ctest`. |
+| `RPi_Server/CMakeLists.txt` (konfiguracja C++20, `FetchContent` dla `nlohmann/json` i `googletest`, biblioteka `quiz_core`, flagi kompilacji i target `quiz_server`) | Gemini | Konsultacje i doradztwo — kod pisany samodzielnie i poprawiany według wskazówek modelu; zweryfikowano kompilacją projektu lokalnie oraz w pipeline CI. |
+| `RPi_Server/CMakeLists.txt` (statyczne linkowanie `-static` dla MinGW oraz wspólny target testów `quiz_tests` z `gtest_discover_tests`) | Gemini | Wygenerowany fragment konfiguracji CMake użyty bez zmian; zweryfikowano budowaniem paczki wydania oraz uruchomieniem wszystkich testów jednym poleceniem `ctest`. |
+| `ESP32_Node/src/main.cpp` | Gemini | Doradztwo i wyjaśnienie działania połączenia Wi-Fi, komunikacji WebSocket oraz obsługi zdarzeń — kod napisany samodzielnie; zweryfikowano kompilacją w PlatformIO oraz testami sprzętowymi przycisku i diody LED. |
+| `README.md` | Gemini | Wygenerowana dokumentacja projektu (opis funkcji, instrukcje budowania i testowania, diagram klas Mermaid, mapa koncepcji obiektowych); zweryfikowano zgodność ze strukturą kodu oraz poprawność renderowania na GitHubie. |
